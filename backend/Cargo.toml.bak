@@ -1,0 +1,65 @@
+[workspace]
+resolver = "2"
+members = [
+    "shared",
+    "services/gateway",
+    "services/auth",
+    "services/school",
+    "services/office",
+    "services/lms",
+    "plugins/attendance",
+    "plugins/finance",
+    "plugins/payroll",
+    "plugins/exams",
+    "plugins/id-card",
+    "plugins/billing",
+    "services/ai",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["ERP Platform Team"]
+license = "MIT"
+
+[workspace.dependencies]
+# Web Framework
+axum = { version = "0.7", features = ["macros"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace", "compression-gzip"] }
+
+# Async Runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Database
+sqlx = { version = "0.7", features = ["runtime-tokio", "tls-rustls", "postgres", "uuid", "chrono", "json"] }
+
+# Redis
+redis = { version = "0.24", features = ["tokio-comp", "connection-manager"] }
+
+# Authentication
+jsonwebtoken = "9.2"
+argon2 = "0.5"
+
+# Utilities
+uuid = { version = "1.6", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "1.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+config = "0.14"
+dotenvy = "0.15"
+validator = { version = "0.16", features = ["derive"] }
+
+# Oracle (for ATP connection)
+# oracle = "0.5"  # Uncomment when ready for Oracle
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
